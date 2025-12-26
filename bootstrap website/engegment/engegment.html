@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/bootstrap website/engegment/engegment.css">
+</head>
+<body>
+     <div class="card" aria-live="polite">
+    <div class="hearts" id="hearts"></div>
+    <canvas id="confetti"></canvas>
+    <header>
+      <div class="avatar">💍</div>
+      <div>
+        <h1 id="title">2 Years of Engagement</h1>
+        <p class="lead">Celebrating two years of love, laughter and togetherness.</p>
+      </div>
+      <div style="flex:1"></div>
+      <div class="pill" id="since">Since: <strong id="sinceDate">Nov 16, 2023</strong></div>
+    </header>
+
+    <div class="main">
+      <section class="left">
+        <div class="big-number" id="years">0</div>
+        <div class="subtxt">Months together <span id="months">0</span> • Days: <span id="days">0</span></div>
+
+        <div class="timeline" aria-hidden="false">
+          <div class="row"><div class="dot"></div><div class="event">Engagement day — <span id="ev1">Nov 16, 2023</span></div></div>
+          <div class="row"><div class="dot"></div><div class="event">First anniversary — <span id="ev2">Nov 16, 2024</span></div></div>
+          <div class="row"><div class="dot"></div><div class="event">2 years completed — <span id="ev3">Nov 16, 2025</span></div></div>
+        </div>
+
+        <button class="cta" id="replay">Play animation</button>
+      </section>
+
+      <aside class="right">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="flex:1">
+            <div style="font-size:13px;color:var(--muted)">Couple</div>
+            <div style="font-weight:700" id="coupleNames">A &amp; B</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:13px;color:var(--muted)">Status</div>
+            <div style="font-weight:700;color:var(--accent)">Engaged • 2 yrs</div>
+          </div>
+        </div>
+
+        <div style="height:8px;border-radius:8px;background:rgba(255,255,255,0.03);overflow:hidden;margin-top:10px">
+          <div id="progress" style="height:8px;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:8px;transition:width 900ms ease"></div>
+        </div>
+ <div style="margin-top:8px;font-size:13px;color:var(--muted)">Memories</div>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <div style="flex:1;padding:8px;background:rgba(255,255,255,0.02);border-radius:8px;text-align:center">💑<div style="font-size:12px;color:var(--muted)">Trips</div></div>
+          <div style="flex:1;padding:8px;background:rgba(255,255,255,0.02);border-radius:8px;text-align:center">🎂<div style="font-size:12px;color:var(--muted)">Cakes</div></div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="pulse" aria-hidden="true">
+      <div class="ring"></div>
+    </div>
+  </div>
+
+<!-- <script>
+
+
+const engagementDate = new Date('2023-11-15T00:00:00'); 
+
+document.getElementById('sinceDate').textContent = 'Nov 15, 2023';
+document.getElementById('ev1').textContent = 'Nov 15, 2023';
+document.getElementById('ev2').textContent = 'Nov 15, 2024';
+document.getElementById('ev3').textContent = 'Nov 15, 2025';
+document.getElementById('coupleNames').textContent = 'Kamal & Partner';
+
+
+
+
+function diffDates(from, to){
+  const ms = to - from;
+  const days = Math.floor(ms / (1000*60*60*24));
+  const months = Math.floor(days / 30);
+  const years = Math.floor(months / 12);
+  return {ms, days, months, years};
+}
+
+function animateNumbers(){
+  const now = new Date();
+  const d = diffDates(engagementDate, now);
+  const months = d.months;
+  const years = (months / 12).toFixed(2);
+
+  const yearsElem = document.getElementById('years');
+  const monthsElem = document.getElementById('months');
+  const daysElem = document.getElementById('days');
+
+  const targetYears = Math.floor(d.years);
+  const targetMonths = months;
+  const targetDays = d.days;
+let ay=0, am=0, ad=0;
+  const dur = 900;
+  const start = performance.now();
+  function tick(t){
+    const p = Math.min((t-start)/dur,1);
+    yearsElem.textContent = Math.floor(p*targetYears + (1-p)*ay);
+    monthsElem.textContent = Math.floor(p*targetMonths + (1-p)*am);
+    daysElem.textContent = Math.floor(p*targetDays + (1-p)*ad);
+    if(p<1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  const percent = Math.min(100, Math.round((targetMonths/24)*100));
+  document.getElementById('progress').style.width = percent + '%';
+}
+
+function spawnHearts(count=14){
+  const container = document.getElementById('hearts');
+  container.innerHTML='';
+  for(let i=0;i<count;i++){
+    const el = document.createElement('div');
+    el.className='heart';
+    el.style.left = (Math.random()*100) + '%';
+    el.style.top = (60 + Math.random()*40) + '%';
+    el.style.animationDuration = (6 + Math.random()*8) + 's';
+    el.style.opacity = 0.9*Math.random()+0.1;
+    el.innerHTML = <svg viewBox="0 0 32 29.6" width="28" height="28" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ff6b81"/><stop offset="100%" stop-color="#ffd166"/></linearGradient></defs><path d="M23.6 0c-2.7 0-5.1 1.6-6.1 4-1-2.4-3.4-4-6.1-4C7 0 3.9 3.1 3.9 6.7c0 7.1 12.7 12.9 13.6 13.3.3.1.6.1.9 0C14.9 19.6 27.6 13.8 27.6 6.7 27.6 3.1 24.5 0 23.6 0z" fill="url(#g)"/></svg>;
+    container.appendChild(el);
+  }
+}
+
+function startConfetti(){
+  const canvas = document.getElementById('confetti');
+  const ctx = canvas.getContext('2d');
+  let W = canvas.width = canvas.clientWidth;
+  let H = canvas.height = canvas.clientHeight;
+  window.addEventListener('resize',()=>{W=canvas.width=canvas.clientWidth;H=canvas.height=canvas.clientHeight});
+
+  const pieces = [];
+  const colors = ['#ff6b81','#ffd166','#7ce7c6','#9ad0ff','#f7a6ff'];
+  for(let i=0;i<80;i++){
+    pieces.push({x:Math.random()W,y:Math.random()-H,vy:2+Math.random()*4,ax:Math.random()*0.08-0.04,rot:Math.random()*360,vr:Math.random()*6-3,w:6+Math.random()*10,color:colors[Math.floor(Math.random()*colors.length)],t:Math.random()*100});
+  }
+  let running = true;
+  function step(){
+    ctx.clearRect(0,0,W,H);
+   for(const p of pieces){
+      p.x += p.ax*3;
+      p.y += p.vy;
+      p.rot += p.vr;
+      ctx.save();
+      ctx.translate(p.x,p.y);
+      ctx.rotate(p.rot*Math.PI/180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w/2, -p.w/2, p.w, p.w*0.6);
+      ctx.restore();
+      if(p.y>H+50){p.y = -40; p.x = Math.random()*W}
+    }
+    if(running) requestAnimationFrame(step);
+  }
+  step();
+  setTimeout(()=>{running=false; ctx.clearRect(0,0,W,H)},4000);
+}
+
+function play(){
+  spawnHearts(16);
+  animateNumbers();
+  startConfetti();
+}
+
+document.getElementById('replay').addEventListener('click', play);
+window.addEventListener('load', ()=>{play();});
+</script> -->
+
+    
+</body>
+</html>

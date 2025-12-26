@@ -1,0 +1,60 @@
+body {
+    background: linear-gradient(to top, #ffecd2, #fcb69f);
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+
+}
+
+.container {
+    text-align: center;
+    background-color: rgba(255,255,255,0.9);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    width: 400px;
+}
+
+.santa-img {
+    width: 150px;
+    border-radius: 50%;
+    margin-bottom: 20px;
+    animation: bounce 2s infinite;
+}
+
+/* @keyframes bounce {
+    0%, 100% {transform: translateY(0);}
+    50% {transform: translateY(-15px);}
+} */
+
+h1 {
+    color: #e53935;
+    margin-bottom: 30px;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 16px;
+    border: none;
+    border-radius: 10px;
+    background-color: #e53935;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    background-color: #ad2e2e;
+}
+
+#greeting {
+    margin-top: 20px;
+    font-size: 18px;
+    color: #43a047;
+    font-weight: bold;
+    min-height: 50px;
+    transition: all 0.3s ease;
+}
